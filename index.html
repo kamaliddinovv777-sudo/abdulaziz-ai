@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABDULAZIZ AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071a35;color:white;font-family:Arial}
+header{padding:20px;background:#102c52;text-align:center;font-size:23px;font-weight:bold}
+#chat{height:calc(100vh - 145px);overflow-y:auto;padding:15px}
+.message{padding:13px;margin:10px 0;border-radius:12px;background:#17385f;max-width:85%;overflow-wrap:anywhere}
+.user{background:#2563a6;margin-left:auto}
+.bottom{position:fixed;bottom:0;width:100%;display:flex;gap:8px;padding:12px;background:#102c52}
+input{flex:1;min-width:0;padding:13px;border:0;border-radius:10px;font-size:16px}
+button{padding:12px;border:0;border-radius:10px;background:#3185d5;color:white;font-weight:bold}
+</style>
+</head>
+<body>
+<header>ABDULAZIZ AI</header>
+<div id="chat">
+<div class="message">Salom! Men ABDULAZIZ AI. Sizga qanday yordam beray?</div>
+</div>
+<div class="bottom">
+<input id="message" placeholder="Xabar yozing...">
+<button onclick="sendMessage()">Yuborish</button>
+</div>
+<script>
+const chat=document.getElementById("chat");
+const input=document.getElementById("message");
+
+let history=JSON.parse(localStorage.getItem("abdulaziz_history")||"[]");
+
+function addMessage(text,type,save=true){
+const div=document.createElement("div");
+div.className="message "+type;
+div.textContent=text;
+chat.appendChild(div);
+if(save){
+history.push({text,type});
+localStorage.setItem("abdulaziz_history",JSON.stringify(history));
+}
+chat.scrollTop=chat.scrollHeight;
+}
+
+history.forEach(x=>addMessage(x.text,x.type,false));
+
+async function sendMessage(){
+const text=input.value.trim();
+if(!text)return;
+addMessage(text,"user");
+input.value="";
+
+addMessage("Server bilan ulanish hali sozlanmagan. Tez orada ishlaydi.","");
+}
+
+input.addEventListener("keydown",e=>{
+if(e.key==="Enter")sendMessage();
+});
+</script>
+</body>
+</html>
