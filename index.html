@@ -32,7 +32,7 @@ const input=document.getElementById("message");
 
 let history=JSON.parse(localStorage.getItem("abdulaziz_history")||"[]");
 
-function addMessage(text,type,save=true){
+function history.forEach(x=>addMessage(x.text,x.type,false));(text,type,save=true){
 const div=document.createElement("div");
 div.className="message "+type;
 div.textContent=text;
